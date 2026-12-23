@@ -1,5 +1,7 @@
 # NASA ARSET Grounded RAG & Study Deck
 
+**Live App:** [nasa-rag-engine.streamlit.app](https://nasa-rag-engine-ve4ys5nveaqyg7qndebrzl.streamlit.app/)
+
 A local Retrieval-Augmented Generation (RAG) app and flashcard study tool built over NASA Applied Remote Sensing Training (ARSET) course PDFs.
 
 I built this to practice working with vector search, citation-grounded prompting, and simple retrieval evaluation while studying remote sensing fundamentals.
