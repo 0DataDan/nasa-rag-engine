@@ -1,0 +1,242 @@
+[
+  {
+    "id": "IN-01",
+    "category": "in_domain",
+    "query": "How are wavelength, frequency, and wave energy related in the electromagnetic spectrum?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [3],
+    "reference_answer": "Wavelength is inversely proportional to frequency: as frequency increases, wavelength decreases and wave energy increases."
+  },
+  {
+    "id": "IN-02",
+    "category": "in_domain",
+    "query": "Why does water typically appear blue or blue-green in visible wavelengths, and how does it behave in the infrared region?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [5],
+    "reference_answer": "Water absorbs longer visible wavelengths (green and red) more than shorter blue wavelengths, so it looks blue or blue-green; in the infrared region it has low reflectance and high absorption."
+  },
+  {
+    "id": "IN-03",
+    "category": "in_domain",
+    "query": "Which two space agencies collaborate on the NISAR mission, and what radar technology does it use?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [7],
+    "reference_answer": "NISAR is a joint mission between NASA and the Indian Space Research Organization (ISRO) using polarimetric Synthetic Aperture Radar (SAR), including L-Band SAR."
+  },
+  {
+    "id": "IN-04",
+    "category": "in_domain",
+    "query": "What altitude range do Low-Earth Orbit (LEO) satellites occupy, and what are the main strengths and limitations of LEO sun-synchronous orbits?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [8, 9],
+    "reference_answer": "LEO satellites orbit at about 200 to 1,000 km. Strengths include global coverage, observations at the same local time, and high-quality polar observations; limitations include less frequent observations than GEO (typically once per day and night or less)."
+  },
+  {
+    "id": "IN-05",
+    "category": "in_domain",
+    "query": "How does active remote sensing with LiDAR measure Earth features?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [10],
+    "reference_answer": "Light Detection and Ranging (LiDAR) uses a pulsed laser to measure distances from the satellite to Earth, which is useful for measuring the vertical distribution of features."
+  },
+  {
+    "id": "IN-06",
+    "category": "in_domain",
+    "query": "How many shades of gray can a 2-bit remote sensing image represent, and how does this affect visual detail?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [15],
+    "reference_answer": "A 2-bit data file has 4 possible magnitude combinations (2^2 = 4 shades of gray), resulting in a more uniform appearance and lack of detail."
+  },
+  {
+    "id": "IN-07",
+    "category": "in_domain",
+    "query": "Why does the PACE satellite have an advantage over geostationary satellites for observing Earth's poles?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [16],
+    "reference_answer": "PACE is in a LEO sun-synchronous polar orbit that views the poles daily and passes over many polar areas multiple times per day."
+  },
+  {
+    "id": "IN-08",
+    "category": "in_domain",
+    "query": "What distinguishes Level-2 satellite data products from Level-3 data products?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf", "NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [18, 21, 15, 26],
+    "reference_answer": "Level-2 products apply retrieval algorithms to Level-1 data to derive geophysical quantities along orbital swaths/instantaneous retrievals, whereas Level-3 products composite or aggregate data onto uniform spatial/temporal grids (such as hourly, monthly, or yearly images)."
+  },
+  {
+    "id": "IN-09",
+    "category": "in_domain",
+    "query": "Which regions are cylindrical map projections like UTM best suited for, and where does distortion occur?",
+    "expected_sources": ["NASA_ARSET_Course_Notes.pdf"],
+    "expected_pages": [20],
+    "reference_answer": "Cylindrical projections such as UTM are best for equatorial regions and medium spatial extents, with distortion occurring near the poles."
+  },
+  {
+    "id": "IN-10",
+    "category": "in_domain",
+    "query": "Which three gases make up more than 99.9% of Earth's atmosphere?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [3],
+    "reference_answer": "More than 99.9% of Earth's atmosphere consists of Nitrogen (N2), Oxygen (O2), and Argon (Ar)."
+  },
+  {
+    "id": "IN-11",
+    "category": "in_domain",
+    "query": "How do sea spray aerosols differ in particle size from wildfire smoke aerosols?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [6],
+    "reference_answer": "Sea spray aerosols are mainly coarse particles (PM10) formed by breaking ocean waves, whereas wildfire and agricultural smoke consists primarily of fine particles (PM2.5)."
+  },
+  {
+    "id": "IN-12",
+    "category": "in_domain",
+    "query": "What is the primary imaging instrument aboard NOAA's GOES-R satellites, and what geostationary positions do they occupy?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [9],
+    "reference_answer": "ABI (Advanced Baseline Imager) is the primary instrument aboard NOAA's GOES-R series, operating in the GOES-East and GOES-West geostationary positions."
+  },
+  {
+    "id": "IN-13",
+    "category": "in_domain",
+    "query": "What is the Angstrom Exponent (AE) and which two visible wavelengths are typically used to calculate it?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [13],
+    "reference_answer": "Angstrom Exponent (AE) describes the change in Aerosol Optical Depth (AOD) across a wavelength range, typically calculated using 440 nm and 870 nm."
+  },
+  {
+    "id": "IN-14",
+    "category": "in_domain",
+    "query": "How does the MODIS Merged DT/DB product combine Dark Target and Deep Blue algorithms?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [19, 20],
+    "reference_answer": "MODIS Merged DT/DB combines outputs from both Dark Target (DT) and Deep Blue (DB) retrieval algorithms, selecting the most appropriate one based on land surface cover for enhanced spatial coverage."
+  },
+  {
+    "id": "IN-15",
+    "category": "in_domain",
+    "query": "Why are tropospheric column NO2 retrievals useful for tracking surface air quality sources, and how does carbon monoxide (CO) differ as a tracer?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [25, 27],
+    "reference_answer": "NO2 originates mostly at the surface and has a short atmospheric lifetime (a few hours to a day), keeping it close to emission sources; CO has a relatively long atmospheric lifetime, making it useful for tracking long-range pollution transport."
+  },
+  {
+    "id": "IN-16",
+    "category": "in_domain",
+    "query": "What does NASA's GEOS Composition Forecast (GEOS-CF) provide?",
+    "expected_sources": ["NASA_ARSET_Course_Notes2.pdf"],
+    "expected_pages": [31],
+    "reference_answer": "GEOS-CF from NASA's Global Modeling & Assimilation Office provides global hourly forecasts of atmospheric composition for the next 5 days."
+  },
+  {
+    "id": "IN-17",
+    "category": "in_domain",
+    "query": "Why was AOD missing in the Merged DT/DB and Dark Target products over northern India and eastern Pakistan in the course task?",
+    "expected_sources": ["NASA_ARSET_Course_Notes3.pdf"],
+    "expected_pages": [4],
+    "reference_answer": "Dense smoke was mistaken for clouds, causing the AOD retrievals to be masked out."
+  },
+  {
+    "id": "IN-18",
+    "category": "in_domain",
+    "query": "Why is TROPOMI recommended for pinpointing industrial point sources like power plants?",
+    "expected_sources": ["NASA_ARSET_Course_Notes3.pdf"],
+    "expected_pages": [6],
+    "reference_answer": "Pinpointing specific industrial point sources like power plants requires fine (high) spatial resolution, and TROPOMI provides significantly higher spatial resolution than older sensors."
+  },
+  {
+    "id": "NEAR-01",
+    "category": "near_domain_adversarial",
+    "query": "How does the MOXIE instrument on NASA's Perseverance rover produce oxygen on Mars?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "NEAR-02",
+    "category": "near_domain_adversarial",
+    "query": "What is the exact distance of the James Webb Space Telescope (JWST) at the Sun-Earth L2 Lagrange point?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "NEAR-03",
+    "category": "near_domain_adversarial",
+    "query": "How do GRACE-FO twin satellites use laser ranging interferometry to measure groundwater depletion?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "NEAR-04",
+    "category": "near_domain_adversarial",
+    "query": "What are the exact spectral band wavelengths in micrometers for Landsat 9 Thermal Infrared Sensor Band 10 and Band 11?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "NEAR-05",
+    "category": "near_domain_adversarial",
+    "query": "What launch vehicle and launch site were used to put Sentinel-5P into orbit in 2017?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "NEAR-06",
+    "category": "near_domain_adversarial",
+    "query": "What is the formula for the Normalized Difference Water Index (NDWI) using green and NIR bands?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-01",
+    "category": "out_of_domain",
+    "query": "How do lithium-ion batteries function in electric vehicles?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-02",
+    "category": "out_of_domain",
+    "query": "What are the scoring rules for indoor volleyball?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-03",
+    "category": "out_of_domain",
+    "query": "Can you share a classic Italian tiramisu recipe?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-04",
+    "category": "out_of_domain",
+    "query": "What is the current corporate tax rate in New York State?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-05",
+    "category": "out_of_domain",
+    "query": "Who won the 2018 FIFA World Cup final and what was the score?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  },
+  {
+    "id": "OUT-06",
+    "category": "out_of_domain",
+    "query": "How do you configure a PostgreSQL read replica using WAL streaming?",
+    "expected_sources": [],
+    "expected_pages": [],
+    "reference_answer": "REFUSE"
+  }
+]

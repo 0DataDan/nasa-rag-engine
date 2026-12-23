@@ -11,7 +11,7 @@ from query_engine import get_chroma_collection, retrieve_context
 load_dotenv()
 
 st.set_page_config(
-    page_title="NASA ARSET Grounded RAG Engine",
+    page_title="VERA — NASA ARSET RAG & Eval Engine",
     page_icon="🛰️",
     layout="wide"
 )
@@ -44,16 +44,22 @@ if total_chunks == 0:
 # ---------------------------------------------------------
 # Sidebar Configuration
 # ---------------------------------------------------------
-st.sidebar.title("🛰️ System Controls")
-top_k = st.sidebar.slider("Number of retrieved chunks", min_value=2, max_value=16, value=12)
+st.sidebar.title("🛰️ VERA Controls")
+search_mode = st.sidebar.selectbox(
+    "Retrieval Mode",
+    options=["hybrid", "dense", "bm25"],
+    format_func=lambda m: {"hybrid": "Hybrid (Vector + BM25 RRF)", "dense": "Dense Vector Only", "bm25": "BM25 Keyword Only"}[m],
+    index=0,
+)
+top_k = st.sidebar.slider("Number of retrieved chunks (k)", min_value=2, max_value=12, value=8)
 st.sidebar.divider()
 st.sidebar.info(f"Total Chunks in Vector Store: **{total_chunks}**")
 
 # ---------------------------------------------------------
 # Header & Navigation Tabs
 # ---------------------------------------------------------
-st.title("🛰️ NASA ARSET Remote Sensing Engine")
-st.caption("Grounded retrieval-augmented generation and interactive visual study tool.")
+st.title("🛰️ VERA — NASA ARSET Q&A Engine")
+st.caption("Hybrid vector + BM25 search over NASA ARSET remote-sensing notes with verified page citations and out-of-scope refusals.")
 
 tab_qa, tab_deck = st.tabs(["🔍 Document QA Engine", "📚 Interactive Study Deck"])
 
@@ -62,7 +68,7 @@ tab_qa, tab_deck = st.tabs(["🔍 Document QA Engine", "📚 Interactive Study D
 # =========================================================
 with tab_qa:
     st.write("##### Quick Test Queries:")
-    cols = st.columns(3)
+    cols = st.columns(4)
 
     if "user_query" not in st.session_state:
         st.session_state["user_query"] = ""
@@ -79,6 +85,10 @@ with tab_qa:
         st.session_state["user_query"] = "What wavelengths of light are absorbed by healthy vegetation?"
         st.rerun()
 
+    if cols[3].button("Refusal Test (JWST)"):
+        st.session_state["user_query"] = "What instruments does the James Webb Space Telescope use to image exoplanets?"
+        st.rerun()
+
     with st.form("query_form"):
         query = st.text_input(
             "Ask a technical remote sensing question:",
@@ -91,7 +101,7 @@ with tab_qa:
         st.session_state["user_query"] = query
 
         with st.spinner("Retrieving grounded context & synthesizing..."):
-            context, raw_results = retrieve_context(query, n_results=top_k)
+            context, raw_results = retrieve_context(query, n_results=top_k, mode=search_mode)
 
             SYSTEM_INSTRUCTION = """You are an authoritative AI assistant specializing in NASA Applied Remote Sensing Training (ARSET) materials.
 Answer user questions strictly and exclusively using the provided context passages.
