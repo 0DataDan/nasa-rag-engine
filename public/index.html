@@ -686,8 +686,8 @@
       margin-bottom: 12px;
     }
     .brand-mark {
-      width: 56px;
-      height: 56px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
       color: var(--ink);
     }
@@ -809,12 +809,11 @@
         <div class="title-block">
           <div class="brand-lockup">
             <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M6 21V6H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-              <path d="M43 6H58V21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-              <path d="M58 43V58H43" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-              <path d="M21 58H6V43" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-              <path d="M32 5V14M32 50V59M5 32H14M50 32H59" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.4"/>
-              <circle cx="32" cy="32" r="4.5" fill="#8C2D25"/>
+              <path d="M8 22V8H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              <path d="M42 8H56V22" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              <path d="M56 42V56H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              <path d="M22 56H8V42" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+              <circle cx="32" cy="32" r="4.2" fill="#8C2D25"/>
             </svg>
             <div class="brand-text">
               <h1>VERA</h1>
@@ -1192,7 +1191,7 @@
             ? "NOT IN NOTES — REFUSED TO GUESS"
             : `VERIFIED AGAINST NOTES · ${modeLabel} · ${data.topK} EXCERPTS · ${data.retrievalMs} MS`;
 
-          answerMeta.textContent = data.model;
+          answerMeta.textContent = "";
           answerContainer.innerHTML = `
             <div class="status-banner ${data.abstained ? "is-abstained" : ""}">${escapeHtml(statusText)}</div>
             <div class="answer-body">${renderGroundedAnswer(data.answer)}</div>
@@ -1260,7 +1259,7 @@
           { label: "Citation Validity", val: `${up.citation_validity_rate.toFixed(0)}%`, note: "Verbatim source & page" },
           { label: "Faithfulness", val: `${up.avg_faithfulness.toFixed(2)}/5`, note: "LLM-as-a-Judge" },
           { label: "Abstention Rate", val: `${up.near_domain_abstention.toFixed(0)}%`, note: "12/12 near + OOD refused" },
-          { label: "Local Retrieval p50", val: `${up.p50_retrieval_ms.toFixed(1)} ms`, note: `Model: ${b.model}` },
+          { label: "Local Retrieval p50", val: `${up.p50_retrieval_ms.toFixed(1)} ms`, note: "Across 30 test cases" },
         ]
           .map(
             (m) => `
