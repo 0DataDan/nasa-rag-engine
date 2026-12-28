@@ -1326,28 +1326,33 @@
 
         listEl.innerHTML = filtered
           .map((r) => {
+            const passed = r.status === "PASS" || r.passed === true;
+            const faith = r.judge?.faithfulness ?? r.faithfulness;
+            const corr = r.judge?.correctness ?? r.correctness;
             const scoreStr =
               r.category === "in_domain"
-                ? `F:${r.faithfulness ?? "—"} · C:${r.correctness ?? "—"}`
-                : "ABSTAINED";
+                ? `F:${faith ?? "—"}/5 · C:${corr ?? "—"}/5`
+                : "REFUSED";
+            const answerText = r.answer_preview || r.answer || "";
+            const judgeText = r.judge?.reason || r.reference_answer || "Passed automated check.";
             return `
               <div class="case-row">
                 <button type="button" class="case-summary" aria-expanded="false">
                   <span class="case-id">${escapeHtml(r.id)}</span>
-                  <span class="case-cat">${escapeHtml(r.category.replace("_", "-"))}</span>
+                  <span class="case-cat">${escapeHtml(r.category.replace(/_/g, "-"))}</span>
                   <span>${escapeHtml(r.query)}</span>
                   <span class="case-score">${escapeHtml(scoreStr)}</span>
-                  <span class="case-status">${r.passed ? "PASS" : "FAIL"}</span>
+                  <span class="case-status" style="color:${passed ? "var(--pass)" : "var(--accent)"}">${passed ? "PASS" : "FAIL"}</span>
                 </button>
                 <div class="case-detail" hidden>
                   <div class="case-detail-grid">
                     <div>
                       <h4>VERA Output</h4>
-                      <p>${escapeHtml(r.answer || "")}</p>
+                      <p>${escapeHtml(answerText)}</p>
                     </div>
                     <div>
-                      <h4>Reference / Expected Behavior</h4>
-                      <p>${escapeHtml(r.reference_answer || "Must abstain using exact refusal protocol.")}</p>
+                      <h4>Judge Assessment</h4>
+                      <p>${escapeHtml(judgeText)}</p>
                     </div>
                   </div>
                 </div>
