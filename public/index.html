@@ -119,9 +119,21 @@
     /* Navigation Tabs (Underline only, zero pills) */
     .view-nav {
       display: flex;
-      gap: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
       border-bottom: 1px solid var(--rule);
       margin-bottom: 28px;
+    }
+    .view-tab--audit {
+      margin-left: auto;
+      color: var(--ink-tertiary);
+    }
+    .eval-intro {
+      margin: 0 0 22px;
+      max-width: 72ch;
+      font-size: 14px;
+      color: var(--ink-secondary);
     }
     .view-tab {
       appearance: none;
@@ -821,8 +833,8 @@
 
     <nav class="view-nav" role="tablist" aria-label="VERA Sections">
       <button type="button" role="tab" class="view-tab is-active" data-view="qa" aria-selected="true">01 / Document Q&amp;A</button>
-      <button type="button" role="tab" class="view-tab" data-view="eval" aria-selected="false">02 / Test Results</button>
-      <button type="button" role="tab" class="view-tab" data-view="study" aria-selected="false">03 / Study Cards</button>
+      <button type="button" role="tab" class="view-tab" data-view="study" aria-selected="false">02 / Study Cards</button>
+      <button type="button" role="tab" class="view-tab view-tab--audit" data-view="eval" aria-selected="false">System Verification</button>
     </nav>
 
     <!-- VIEW 1: DOCUMENT Q&A -->
@@ -895,8 +907,11 @@
       </div>
     </section>
 
-    <!-- VIEW 2: EVALUATION LEDGER -->
+    <!-- VIEW 2: SYSTEM VERIFICATION -->
     <section id="view-eval" class="view-panel" role="tabpanel" hidden>
+      <p class="eval-intro">
+        <strong>System Verification:</strong> Automated 30-question audit of VERA's search and citation accuracy — 18 questions from the NASA ARSET notes, plus 12 out-of-scope questions testing whether the engine refuses to guess.
+      </p>
       <div class="metrics-strip" id="metricsStrip"></div>
 
       <div class="ledger-tables">
