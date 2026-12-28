@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERA — NASA ARSET Research Engine</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5F2EC;
+      --paper-muted: #ECE7DD;
+      --paper-inset: #FAF8F4;
+      --ink: #181816;
+      --ink-secondary: #58554E;
+      --ink-tertiary: #7B776F;
+      --rule: #D4CFC5;
+      --rule-strong: #181816;
+      --accent: #8C2D25;
+      --accent-hover: #70221C;
+      --pass: #2D5A3D;
+      --abstain: #4C5863;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 28px 80px;
+    }
+
+    /* Top Publication Masthead */
+    .masthead {
+      border-bottom: 2px solid var(--rule-strong);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+    .masthead-links {
+      display: inline-flex;
+      gap: 18px;
+    }
+    .masthead-links a {
+      color: var(--ink-secondary);
+    }
+    .masthead-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .masthead-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .title-block h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .title-block p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+    .corpus-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      text-align: right;
+      line-height: 1.7;
+    }
+    .corpus-meta strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Navigation Tabs (Underline only, zero pills) */
+    .view-nav {
+      display: flex;
+      gap: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    .view-tab {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 10px 2px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .view-tab:hover { color: var(--ink); }
+    .view-tab.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .view-panel[hidden] { display: none; }
+
+    /* View 1: Document Q&A */
+    .query-form {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-inset);
+      display: flex;
+      align-items: stretch;
+    }
+    .query-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 15px 18px;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .query-input::placeholder { color: var(--ink-tertiary); }
+    .query-submit {
+      appearance: none;
+      border: none;
+      border-left: 1px solid var(--rule-strong);
+      background: var(--accent);
+      color: #FAF8F4;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 24px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .query-submit:hover { background: var(--accent-hover); }
+    .query-submit:disabled { opacity: 0.6; cursor: wait; }
+
+    .controls-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 20px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      gap: 12px;
+    }
+    .mode-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 2px 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .mode-btn:hover { color: var(--ink); }
+    .mode-btn.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+    .topk-select {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      padding: 2px 6px;
+    }
+
+    .sample-queries {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .sample-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+    .sample-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+    }
+    .sample-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      margin: 0 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .briefing-empty {
+      padding: 28px 0;
+      color: var(--ink-secondary);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.55;
+      max-width: 52ch;
+    }
+
+    .status-banner {
+      border-left: 3px solid var(--pass);
+      background: var(--paper-muted);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-banner.is-abstained {
+      border-left-color: var(--abstain);
+    }
+    .status-banner.is-error {
+      border-left-color: var(--accent);
+    }
+
+    .answer-body {
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+    .answer-body p { margin: 0 0 16px; }
+    .answer-body .answer-subhead {
+      margin: 24px 0 10px;
+      padding-top: 4px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .answer-body ul, .answer-body ol { margin: 8px 0 18px; padding-left: 20px; }
+    .answer-body li { margin-bottom: 11px; line-height: 1.68; }
+    .answer-body li:last-child { margin-bottom: 0; }
+    .cite-ref {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      border-bottom: 1px dotted var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cite-ref:hover { background: var(--paper-muted); }
+
+    .excerpt-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+    .excerpt-item {
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0;
+      transition: background 0.2s ease;
+    }
+    .excerpt-item.is-highlighted {
+      background: var(--paper-muted);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+    .excerpt-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .excerpt-src { color: var(--ink); font-weight: 500; }
+    .excerpt-score { color: var(--ink-tertiary); }
+    .excerpt-text {
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    /* View 2: Evaluation Ledger */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 30px;
+    }
+    .metric-cell {
+      padding: 16px 14px;
+      border-right: 1px solid var(--rule);
+    }
+    .metric-cell:last-child { border-right: none; }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .metric-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      margin-top: 4px;
+    }
+
+    .ledger-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.academic-table th,
+    table.academic-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    table.academic-table th {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      font-weight: 500;
+    }
+    table.academic-table td.num,
+    table.academic-table th.num {
+      text-align: right;
+    }
+    table.academic-table tr.is-best td {
+      color: var(--ink);
+      font-weight: 500;
+      background: var(--paper-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .filter-btns {
+      display: inline-flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .filter-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 2px 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .filter-btn.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .case-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+    .case-row {
+      border-bottom: 1px solid var(--rule);
+    }
+    .case-summary {
+      width: 100%;
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 12px 6px;
+      display: grid;
+      grid-template-columns: 74px 104px minmax(0, 1fr) 90px 76px;
+      gap: 12px;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+    }
+    .case-summary:hover { background: var(--paper-muted); }
+    .case-id, .case-cat, .case-score, .case-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .case-cat { color: var(--ink-secondary); text-transform: uppercase; font-size: 10.5px; }
+    .case-score { color: var(--ink-secondary); text-align: right; }
+    .case-status { text-align: right; color: var(--pass); }
+    .case-detail {
+      padding: 14px 18px 18px 86px;
+      background: var(--paper-inset);
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .case-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .case-detail h4 {
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .case-detail p { margin: 0; line-height: 1.58; }
+
+    /* View 3: Study Cards */
+    .study-wrap {
+      max-width: 780px;
+    }
+    .study-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .study-rule-track {
+      height: 2px;
+      background: var(--rule);
+      margin-bottom: 24px;
+    }
+    .study-rule-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .index-card {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-inset);
+      padding: 32px 34px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .card-question {
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.32;
+      font-weight: 400;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .card-prompt-hint {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      margin-top: 24px;
+    }
+    .card-definition {
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .card-specs {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+    .card-application {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+    .card-application strong { color: var(--ink); font-weight: 600; }
+
+    .study-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+    }
+    .btn-editorial {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    .btn-editorial:hover:not(:disabled) {
+      background: var(--paper-muted);
+    }
+    .btn-editorial:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .btn-editorial.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF8F4;
+    }
+    .btn-editorial.is-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 900px) {
+      .qa-grid, .ledger-tables, .case-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-cell { border-bottom: 1px solid var(--rule); }
+      .case-summary {
+        grid-template-columns: 64px minmax(0, 1fr) 72px;
+      }
+      .case-cat, .case-score { display: none; }
+      .case-detail { padding-left: 18px; }
+      .corpus-meta { text-align: left; }
+    }
+
+    /* Lockup A: Large Reticle Mark + Stacked Title */
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+    .brand-text h1 {
+      margin: 0 0 3px;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.2;
+      color: var(--ink-secondary);
+    }
+
+    /* Optical Calibration Reticle Cursor */
+    button:focus:not(:focus-visible),
+    a:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    @media (pointer: fine) {
+      body.reticle-ready { cursor: none; }
+      body.reticle-ready a,
+      body.reticle-ready button,
+      body.reticle-ready .cite-ref { cursor: none; }
+      body.reticle-ready input,
+      body.reticle-ready textarea,
+      body.reticle-ready select { cursor: auto; }
+      body.reticle-ready.reticle-locked { cursor: text; }
+    }
+
+    #vera-reticle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      will-change: transform, width, height, opacity;
+      transition:
+        width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.14s ease;
+    }
+    #vera-reticle.is-visible { opacity: 1; }
+    #vera-reticle.is-hidden { opacity: 0 !important; }
+
+    /* Brackets stay tucked & invisible on open paper, blooming out only on lock */
+    #vera-reticle .rc {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      opacity: 0;
+      border-color: var(--ink);
+      border-style: solid;
+      border-width: 0;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    #vera-reticle .rc-tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+    #vera-reticle .rc-tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+    #vera-reticle .rc-bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    #vera-reticle .rc-br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    /* Roaming state: crisp archival nadir dot */
+    #vera-reticle .rc-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      margin: -3.5px 0 0 -3.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px rgba(245, 242, 236, 0.85);
+      transition: opacity 0.14s ease, transform 0.16s ease;
+    }
+
+    /* Interactive target lock (buttons, tabs, links, citations) */
+    #vera-reticle.is-interactive .rc {
+      opacity: 1;
+      width: 8px;
+      height: 8px;
+      border-color: var(--accent);
+    }
+    #vera-reticle.is-interactive .rc-dot {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+
+    /* Reading block lock (paragraphs, bullets, excerpts, cards) */
+    #vera-reticle.is-locked .rc {
+      opacity: 1;
+      width: 11px;
+      height: 11px;
+      border-color: rgba(140, 45, 37, 0.72);
+    }
+    #vera-reticle.is-locked .rc-dot {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>VERA // NASA ARSET Q&amp;A &amp; TEST SUITE</span>
+        <nav class="masthead-links" aria-label="External links">
+          <a href="https://danielperez.app/">← danielperez.app</a>
+          <a href="https://github.com/0DataDan/nasa-rag-engine" target="_blank" rel="noopener noreferrer">Source Repository ↗</a>
+        </nav>
+      </div>
+      <div class="masthead-main">
+        <div class="title-block">
+          <div class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M6 21V6H21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <path d="M43 6H58V21" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <path d="M58 43V58H43" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <path d="M21 58H6V43" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+              <path d="M32 5V14M32 50V59M5 32H14M50 32H59" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.4"/>
+              <circle cx="32" cy="32" r="4.5" fill="#8C2D25"/>
+            </svg>
+            <div class="brand-text">
+              <h1>VERA</h1>
+              <div class="brand-sub">NASA ARSET Research Engine</div>
+            </div>
+          </div>
+          <p>Grounded Q&amp;A and 30-case test suite over NASA Applied Remote Sensing Training (ARSET) course notes, enforcing verbatim page citations and strict out-of-scope refusals.</p>
+        </div>
+        <div class="corpus-meta" id="corpusMeta">
+          <div>NOTES: <strong>3 NASA ARSET PDFs</strong></div>
+          <div>INDEX: <strong id="chunkCountLabel">Loading...</strong></div>
+          <div>BENCHMARK: <strong>0.944 MRR · 100% CITATION VALIDITY</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="view-nav" role="tablist" aria-label="VERA Sections">
+      <button type="button" role="tab" class="view-tab is-active" data-view="qa" aria-selected="true">01 / Document Q&amp;A</button>
+      <button type="button" role="tab" class="view-tab" data-view="eval" aria-selected="false">02 / Test Results</button>
+      <button type="button" role="tab" class="view-tab" data-view="study" aria-selected="false">03 / Study Cards</button>
+    </nav>
+
+    <!-- VIEW 1: DOCUMENT Q&A -->
+    <section id="view-qa" class="view-panel" role="tabpanel">
+      <form id="qaForm" class="query-form">
+        <input
+          id="qaInput"
+          class="query-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask a question about the NASA ARSET notes..."
+          aria-label="Remote sensing question"
+        />
+        <button id="qaSubmit" class="query-submit" type="submit">Search Notes</button>
+      </form>
+
+      <div class="controls-strip">
+        <div class="control-group">
+          <span>SEARCH MODE:</span>
+          <div class="mode-switch" role="group" aria-label="Retrieval Mode">
+            <button type="button" class="mode-btn is-active" data-mode="hybrid">Combined</button>
+            <button type="button" class="mode-btn" data-mode="dense">Meaning</button>
+            <button type="button" class="mode-btn" data-mode="bm25">Keywords</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="topKSelect">EXCERPTS:</label>
+          <select id="topKSelect" class="topk-select">
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sample-queries">
+        <span class="sample-label">Reference Queries:</span>
+        <button type="button" class="sample-link" data-q="What is Aerosol Optical Depth and how do satellites measure it?">Aerosol Optical Depth</button>
+        <button type="button" class="sample-link" data-q="Compare geostationary (GEO) vs polar orbiting Low Earth Orbit (LEO) satellites for air quality monitoring temporal and spatial coverage.">GEO vs. LEO Tradeoffs</button>
+        <button type="button" class="sample-link" data-q="What wavelengths of light are absorbed by healthy vegetation?">Vegetation Wavelengths</button>
+        <button type="button" class="sample-link" data-q="What instruments does the James Webb Space Telescope use to image exoplanets?">Abstention Test (JWST)</button>
+      </div>
+
+      <div class="qa-grid">
+        <div>
+          <div class="section-kicker">
+            <span>Answer</span>
+            <span id="answerMeta"></span>
+          </div>
+          <div id="answerContainer">
+            <div class="briefing-empty">
+              Submit a question above or select a reference query. Every factual claim is restricted to the retrieved NASA ARSET excerpts and tagged with its exact source document and page number.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker">
+            <span>Source Excerpts</span>
+            <span id="excerptMeta"></span>
+          </div>
+          <div id="excerptContainer" class="excerpt-list">
+            <div class="excerpt-item">
+              <p class="excerpt-text">Matching excerpts from the NASA ARSET notes will appear here with their page numbers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EVALUATION LEDGER -->
+    <section id="view-eval" class="view-panel" role="tabpanel" hidden>
+      <div class="metrics-strip" id="metricsStrip"></div>
+
+      <div class="ledger-tables">
+        <div>
+          <div class="section-kicker"><span>End-to-End Benchmark Comparison</span><span>30 GOLDEN CASES</span></div>
+          <table class="academic-table" id="comparisonTable"></table>
+        </div>
+        <div>
+          <div class="section-kicker"><span>Retrieval Ablation</span><span>18 IN-DOMAIN QUERIES</span></div>
+          <table class="academic-table" id="ablationTable"></table>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="section-kicker" style="border:none; margin:0; padding:0;">
+          <span>Golden Evaluation Ledger (Upgraded Hybrid RRF k=8)</span>
+        </div>
+        <div class="filter-btns" role="group" aria-label="Filter test cases">
+          <button type="button" class="filter-btn is-active" data-filter="all">All (30)</button>
+          <button type="button" class="filter-btn" data-filter="in_domain">In-Domain (18)</button>
+          <button type="button" class="filter-btn" data-filter="near_domain">Near-Domain (6)</button>
+          <button type="button" class="filter-btn" data-filter="out_of_domain">Out-of-Domain (6)</button>
+        </div>
+      </div>
+      <div id="caseList" class="case-list"></div>
+    </section>
+
+    <!-- VIEW 3: STUDY CARDS -->
+    <section id="view-study" class="view-panel" role="tabpanel" hidden>
+      <div class="study-wrap">
+        <div class="study-progress-meta">
+          <span id="studyCategory">ORBITAL MECHANICS</span>
+          <span id="studyCounter">CARD 01 OF 05</span>
+        </div>
+        <div class="study-rule-track">
+          <div class="study-rule-fill" id="studyFill" style="width: 20%;"></div>
+        </div>
+        <div class="index-card" id="studyCard"></div>
+        <div class="study-controls">
+          <button type="button" class="btn-editorial" id="prevCardBtn">← Previous</button>
+          <button type="button" class="btn-editorial is-primary" id="flipCardBtn">Reveal Answer</button>
+          <button type="button" class="btn-editorial" id="nextCardBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        mode: "hybrid",
+        topK: 8,
+        activeView: "qa",
+        cardIdx: 0,
+        cardFlipped: false,
+        evalFilter: "all",
+        benchmarkData: null,
+        ablationData: null,
+      };
+
+      const STUDY_CARDS = [
+        {
+          topic: "Orbital Tradeoffs: GEO vs. LEO",
+          tag: "Orbital Mechanics",
+          front: "How do Geostationary (GEO) and Polar-Orbiting Low Earth Orbit (LEO) satellites trade off temporal revisit against spatial coverage?",
+          definition: "LEO satellites orbit ~700–800 km high, providing global coverage with high spatial resolution but only 1–2 daytime revisits per day. GEO satellites orbit at ~36,000 km in sync with Earth's rotation, providing continuous (hourly) daytime monitoring over a fixed regional hemisphere.",
+          metrics: [
+            "LEO Altitude: ~705 km (e.g., Terra, Aqua, Sentinel-5P)",
+            "GEO Altitude: ~35,786 km (e.g., GOES-16/18, TEMPO)",
+            "Temporal Revisit: GEO (Hourly / Sub-hourly) vs. LEO (1–2x per day)",
+            "Spatial Extent: LEO (Global swaths) vs. GEO (Fixed regional disk)"
+          ],
+          application: "GEO missions like TEMPO capture diurnal rush-hour pollution spikes; LEO missions track long-term global decadal trends and polar regions."
+        },
+        {
+          topic: "Aerosol Optical Depth (AOD)",
+          tag: "Atmospheric Optics",
+          front: "What does Aerosol Optical Depth (AOD) quantify, and what do high vs. low numerical values indicate?",
+          definition: "AOD is a dimensionless measure of light extinction (scattering + absorption) caused by airborne particulates (dust, smoke, sulfates) across a vertical column of air.",
+          metrics: [
+            "AOD < 0.1: Clean, pristine air with high atmospheric visibility",
+            "AOD 0.5 – 1.0: Substantial haze, active wildfire smoke, or urban smog",
+            "AOD > 2.0 – 3.0: Extreme episodic pollution, thick dust plumes, hazardous AQI",
+            "Primary Sensors: MODIS (Terra/Aqua), VIIRS (SNPP/NOAA-20)"
+          ],
+          application: "Used as an optical proxy to estimate ground-level PM2.5 concentrations in areas lacking in-situ EPA monitors."
+        },
+        {
+          topic: "Vegetation Spectral Signature",
+          tag: "Spectrometry",
+          front: "Why do healthy green leaves absorb visible light but strongly reflect Near-Infrared (NIR) radiation?",
+          definition: "Chlorophyll pigments absorb blue (~450 nm) and red (~670 nm) light to drive photosynthesis. The internal cellular spongy mesophyll structure scatters and reflects up to 50–60% of Near-Infrared energy to prevent plant overheating.",
+          metrics: [
+            "Blue Absorption Peak: ~450 nm (Chlorophyll a/b)",
+            "Red Absorption Peak: ~670 nm (Chlorophyll absorption pit)",
+            "Red Edge: Steep spectral reflectance jump between 680 nm and 730 nm",
+            "NIR Reflectance: ~750–1300 nm (Internal spongy mesophyll scattering)"
+          ],
+          application: "Forms the mathematical foundation for vegetation health indices like NDVI: (NIR − Red) / (NIR + Red)."
+        },
+        {
+          topic: "Satellite Data Processing Levels",
+          tag: "Data Engineering",
+          front: "What distinguishes Level 1, Level 2, Level 3, and Level 4 Earth Observation products?",
+          definition: "Satellite processing scales from raw sensor instrument telemetry up to model-assimilated reanalysis grids with zero spatial data gaps.",
+          metrics: [
+            "Level 1: Calibrated and geolocated raw sensor radiances/reflectances",
+            "Level 2: Retrieved geophysical variables at sensor swath resolution (e.g., TROPOMI NO2 swath)",
+            "Level 3: Mapped, quality-filtered, and gridded onto uniform space-time coordinates (e.g., monthly 0.25° grid)",
+            "Level 4: Model outputs, multi-sensor fusions, or reanalysis fields (e.g., MERRA-2, CAMS PM2.5)"
+          ],
+          application: "Level 2 is used for near-real-time plume tracking; Level 3 is ideal for multi-year trend analysis; Level 4 fills cloud and observation gaps."
+        },
+        {
+          topic: "In-Situ Sampling vs. Satellite Optical Proxies",
+          tag: "Air Quality Monitoring",
+          front: "What are the key complementary tradeoffs between ground monitors (CSN/IMPROVE) and satellite sensors?",
+          definition: "Ground monitors provide exact physical mass filter concentration and chemical speciation at breathing level, but have limited spatial density. Satellites offer contiguous spatial views and boundary-crossing warnings, but measure total column optical depth rather than direct surface contact.",
+          metrics: [
+            "Ground Networks: EPA CSN, IMPROVE, AirNow (direct physical filter intake)",
+            "Satellite Remote Sensing: Column integrated optical depth / trace gas slant columns",
+            "Ground Advantage: Direct breathing-zone health standard compliance",
+            "Satellite Advantage: Detects intercontinental dust/smoke transport and rural monitor gaps"
+          ],
+          application: "Combined via hybrid Level 4 modeling (MERRA-2/CAMS) or machine learning to predict surface AQI across unmonitored zones."
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Tabs
+      const viewTabs = Array.from(document.querySelectorAll(".view-tab"));
+      const viewPanels = {
+        qa: document.getElementById("view-qa"),
+        eval: document.getElementById("view-eval"),
+        study: document.getElementById("view-study"),
+      };
+      viewTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.activeView = tab.dataset.view;
+          viewTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          Object.entries(viewPanels).forEach(([k, el]) => {
+            el.hidden = k !== state.activeView;
+          });
+        });
+      });
+
+      // Retrieval controls
+      const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+      const topKSelect = document.getElementById("topKSelect");
+      topKSelect.addEventListener("change", () => {
+        state.topK = Number(topKSelect.value) || 8;
+      });
+
+      // Format grounded markdown + interactive inline citations
+      function renderGroundedAnswer(text) {
+        const formatInline = (raw) =>
+          escapeHtml(raw)
+            .replace(
+              /\[([A-Za-z0-9._-]+\.pdf)\s+p\.(\d+)\]/g,
+              '<span class="cite-ref" data-src="$1" data-page="$2">[$1 p.$2]</span>'
+            )
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+        const lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+        const out = [];
+        let listItems = [];
+        let paraLines = [];
+
+        const flushList = () => {
+          if (!listItems.length) return;
+          out.push("<ul>" + listItems.map((li) => `<li>${li}</li>`).join("") + "</ul>");
+          listItems = [];
+        };
+        const flushPara = () => {
+          if (!paraLines.length) return;
+          out.push(`<p>${paraLines.join("<br />")}</p>`);
+          paraLines = [];
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            flushPara();
+            flushList();
+            continue;
+          }
+
+          // Markdown heading (## or ###)
+          const hMatch = line.match(/^#{1,4}\s+(.+)$/);
+          if (hMatch) {
+            flushPara();
+            flushList();
+            out.push(`<h3 class="answer-subhead">${formatInline(hMatch[1])}</h3>`);
+            continue;
+          }
+
+          // Bullet line (- or *)
+          const bMatch = line.match(/^[-*•]\s+(.+)$/);
+          if (bMatch) {
+            const content = bMatch[1].trim();
+            // Standalone bold section label inside a list (e.g. "* **Orbits and Coverage:**")
+            const subMatch = content.match(/^\*\*([^*]+?)\*\*:?$/);
+            if (subMatch && content.length < 70) {
+              flushPara();
+              flushList();
+              out.push(`<h3 class="answer-subhead">${escapeHtml(subMatch[1].replace(/:$/, ""))}</h3>`);
+            } else {
+              flushPara();
+              listItems.push(formatInline(content));
+            }
+            continue;
+          }
+
+          // Standalone bold heading line (e.g. "**Orbits and Coverage:**")
+          const standaloneSub = line.match(/^\*\*([^*]+?)\*\*:?$/);
+          if (standaloneSub && line.length < 70) {
+            flushPara();
+            flushList();
+            out.push(`<h3 class="answer-subhead">${escapeHtml(standaloneSub[1].replace(/:$/, ""))}</h3>`);
+            continue;
+          }
+
+          flushList();
+          paraLines.push(formatInline(line));
+        }
+
+        flushPara();
+        flushList();
+        return out.join("");
+      }
+
+      const qaForm = document.getElementById("qaForm");
+      const qaInput = document.getElementById("qaInput");
+      const qaSubmit = document.getElementById("qaSubmit");
+      const answerContainer = document.getElementById("answerContainer");
+      const answerMeta = document.getElementById("answerMeta");
+      const excerptContainer = document.getElementById("excerptContainer");
+      const excerptMeta = document.getElementById("excerptMeta");
+
+      async function runQuery(qText) {
+        const query = (qText || "").trim();
+        if (!query) return;
+        qaInput.value = query;
+        qaSubmit.disabled = true;
+        qaSubmit.textContent = "Retrieving...";
+        answerMeta.textContent = "";
+        excerptMeta.textContent = "";
+        answerContainer.innerHTML = '<div class="briefing-empty">Retrieving ranked passages and verifying citations...</div>';
+
+        try {
+          const res = await fetch("/api/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query, mode: state.mode, topK: state.topK }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+          const modeLabel = { hybrid: "COMBINED", dense: "MEANING", bm25: "KEYWORDS" }[data.mode] || data.mode.toUpperCase();
+          const statusText = data.abstained
+            ? "NOT IN NOTES — REFUSED TO GUESS"
+            : `VERIFIED AGAINST NOTES · ${modeLabel} · ${data.topK} EXCERPTS · ${data.retrievalMs} MS`;
+
+          answerMeta.textContent = data.model;
+          answerContainer.innerHTML = `
+            <div class="status-banner ${data.abstained ? "is-abstained" : ""}">${escapeHtml(statusText)}</div>
+            <div class="answer-body">${renderGroundedAnswer(data.answer)}</div>
+          `;
+
+          excerptMeta.textContent = `${data.sources.length} PASSAGES · ${data.retrievalMs} MS`;
+          excerptContainer.innerHTML = data.sources
+            .map((s) => {
+              const rankNote =
+                s.denseRank || s.bm25Rank
+                  ? `D#${s.denseRank || "—"} · B#${s.bm25Rank || "—"} · ${s.metricLabel} ${s.score}`
+                  : `${s.metricLabel} ${s.score}`;
+              return `
+                <article class="excerpt-item" data-src="${escapeHtml(s.source)}" data-page="${s.page}">
+                  <div class="excerpt-head">
+                    <span class="excerpt-src">#${String(s.rank).padStart(2, "0")} · ${escapeHtml(s.source)} p.${s.page}</span>
+                    <span class="excerpt-score">${escapeHtml(rankNote)}</span>
+                  </div>
+                  <p class="excerpt-text">${escapeHtml(s.text)}</p>
+                </article>
+              `;
+            })
+            .join("");
+
+          // Wire clickable inline citations -> highlight matching excerpt
+          answerContainer.querySelectorAll(".cite-ref").forEach((ref) => {
+            ref.addEventListener("click", () => {
+              const src = ref.dataset.src;
+              const page = ref.dataset.page;
+              let firstMatch = null;
+              excerptContainer.querySelectorAll(".excerpt-item").forEach((el) => {
+                const match = el.dataset.src === src && el.dataset.page === page;
+                el.classList.toggle("is-highlighted", match);
+                if (match && !firstMatch) firstMatch = el;
+              });
+              if (firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+          });
+        } catch (err) {
+          answerContainer.innerHTML = `<div class="status-banner is-error">REQUEST ERROR: ${escapeHtml(err.message)}</div>`;
+        } finally {
+          qaSubmit.disabled = false;
+          qaSubmit.textContent = "Search Notes";
+        }
+      }
+
+      qaForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runQuery(qaInput.value);
+      });
+      document.querySelectorAll(".sample-link").forEach((btn) => {
+        btn.addEventListener("click", () => runQuery(btn.dataset.q));
+      });
+
+      // Render Evaluation Ledger
+      function renderEvalLedger() {
+        const b = state.benchmarkData;
+        const abl = state.ablationData;
+        if (!b) return;
+        const up = b.upgraded.summary;
+        const base = b.baseline.summary;
+
+        document.getElementById("metricsStrip").innerHTML = [
+          { label: "MRR (Hybrid RRF)", val: up.mrr.toFixed(3), note: `vs ${base.mrr.toFixed(3)} Dense k=4` },
+          { label: "Citation Validity", val: `${up.citation_validity_rate.toFixed(0)}%`, note: "Verbatim source & page" },
+          { label: "Faithfulness", val: `${up.avg_faithfulness.toFixed(2)}/5`, note: "LLM-as-a-Judge" },
+          { label: "Abstention Rate", val: `${up.near_domain_abstention.toFixed(0)}%`, note: "12/12 near + OOD refused" },
+          { label: "Local Retrieval p50", val: `${up.p50_retrieval_ms.toFixed(1)} ms`, note: `Model: ${b.model}` },
+        ]
+          .map(
+            (m) => `
+            <div class="metric-cell">
+              <div class="metric-label">${m.label}</div>
+              <div class="metric-val">${m.val}</div>
+              <div class="metric-note">${m.note}</div>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("comparisonTable").innerHTML = `
+          <thead>
+            <tr>
+              <th>Configuration</th>
+              <th class="num">MRR</th>
+              <th class="num">Correctness</th>
+              <th class="num">Citation</th>
+              <th class="num">p50 Retr.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>${escapeHtml(base.config)}</td>
+              <td class="num">${base.mrr.toFixed(3)}</td>
+              <td class="num">${base.avg_correctness.toFixed(2)}/5</td>
+              <td class="num">${base.citation_validity_rate.toFixed(0)}%</td>
+              <td class="num">${base.p50_retrieval_ms.toFixed(1)} ms</td>
+            </tr>
+            <tr class="is-best">
+              <td>${escapeHtml(up.config)}</td>
+              <td class="num">${up.mrr.toFixed(3)}</td>
+              <td class="num">${up.avg_correctness.toFixed(2)}/5</td>
+              <td class="num">${up.citation_validity_rate.toFixed(0)}%</td>
+              <td class="num">${up.p50_retrieval_ms.toFixed(1)} ms</td>
+            </tr>
+          </tbody>
+        `;
+
+        if (Array.isArray(abl)) {
+          document.getElementById("ablationTable").innerHTML = `
+            <thead>
+              <tr>
+                <th>Retriever</th>
+                <th class="num">R@1</th>
+                <th class="num">R@3</th>
+                <th class="num">R@8</th>
+                <th class="num">MRR</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${abl
+                .map(
+                  (r) => `
+                <tr class="${r.mode === "hybrid" ? "is-best" : ""}">
+                  <td>${escapeHtml(r.mode.toUpperCase())}</td>
+                  <td class="num">${r.recall_at_1.toFixed(1)}%</td>
+                  <td class="num">${r.recall_at_3.toFixed(1)}%</td>
+                  <td class="num">${r.recall_at_8.toFixed(1)}%</td>
+                  <td class="num">${r.mrr.toFixed(3)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          `;
+        }
+
+        renderCaseRows();
+      }
+
+      function renderCaseRows() {
+        const listEl = document.getElementById("caseList");
+        const results = state.benchmarkData?.upgraded?.results || [];
+        const filtered =
+          state.evalFilter === "all"
+            ? results
+            : results.filter((r) => r.category === state.evalFilter);
+
+        listEl.innerHTML = filtered
+          .map((r) => {
+            const scoreStr =
+              r.category === "in_domain"
+                ? `F:${r.faithfulness ?? "—"} · C:${r.correctness ?? "—"}`
+                : "ABSTAINED";
+            return `
+              <div class="case-row">
+                <button type="button" class="case-summary" aria-expanded="false">
+                  <span class="case-id">${escapeHtml(r.id)}</span>
+                  <span class="case-cat">${escapeHtml(r.category.replace("_", "-"))}</span>
+                  <span>${escapeHtml(r.query)}</span>
+                  <span class="case-score">${escapeHtml(scoreStr)}</span>
+                  <span class="case-status">${r.passed ? "PASS" : "FAIL"}</span>
+                </button>
+                <div class="case-detail" hidden>
+                  <div class="case-detail-grid">
+                    <div>
+                      <h4>VERA Output</h4>
+                      <p>${escapeHtml(r.answer || "")}</p>
+                    </div>
+                    <div>
+                      <h4>Reference / Expected Behavior</h4>
+                      <p>${escapeHtml(r.reference_answer || "Must abstain using exact refusal protocol.")}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".case-summary").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const detail = btn.nextElementSibling;
+            const open = detail.hidden;
+            detail.hidden = !open;
+            btn.setAttribute("aria-expanded", String(open));
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.evalFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) =>
+            b.classList.toggle("is-active", b === btn)
+          );
+          renderCaseRows();
+        });
+      });
+
+      // Study Cards
+      function renderStudyCard() {
+        const card = STUDY_CARDS[state.cardIdx];
+        const total = STUDY_CARDS.length;
+        document.getElementById("studyCategory").textContent = card.tag.toUpperCase();
+        document.getElementById("studyCounter").textContent = `CARD ${String(
+          state.cardIdx + 1
+        ).padStart(2, "0")} OF ${String(total).padStart(2, "0")}`;
+        document.getElementById("studyFill").style.width = `${((state.cardIdx + 1) / total) * 100}%`;
+        document.getElementById("prevCardBtn").disabled = state.cardIdx === 0;
+        document.getElementById("nextCardBtn").disabled = state.cardIdx === total - 1;
+        document.getElementById("flipCardBtn").textContent = state.cardFlipped
+          ? "Return to Question"
+          : "Reveal Answer";
+
+        const cardEl = document.getElementById("studyCard");
+        if (!state.cardFlipped) {
+          cardEl.innerHTML = `
+            <div>
+              <div class="card-kicker">${escapeHtml(card.topic)}</div>
+              <h2 class="card-question">${escapeHtml(card.front)}</h2>
+            </div>
+            <div class="card-prompt-hint">Press Space or select Reveal Answer to inspect the technical specification.</div>
+          `;
+        } else {
+          cardEl.innerHTML = `
+            <div>
+              <div class="card-kicker">${escapeHtml(card.topic)} — SPECIFICATION</div>
+              <p class="card-definition">${escapeHtml(card.definition)}</p>
+              <ul class="card-specs">
+                ${card.metrics.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+              </ul>
+              <p class="card-application"><strong>Operational Use Case:</strong> ${escapeHtml(card.application)}</p>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("prevCardBtn").addEventListener("click", () => {
+        if (state.cardIdx > 0) {
+          state.cardIdx -= 1;
+          state.cardFlipped = false;
+          renderStudyCard();
+        }
+      });
+      document.getElementById("nextCardBtn").addEventListener("click", () => {
+        if (state.cardIdx < STUDY_CARDS.length - 1) {
+          state.cardIdx += 1;
+          state.cardFlipped = false;
+          renderStudyCard();
+        }
+      });
+      document.getElementById("flipCardBtn").addEventListener("click", () => {
+        state.cardFlipped = !state.cardFlipped;
+        renderStudyCard();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (state.activeView !== "study" || document.activeElement?.tagName === "INPUT") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          state.cardFlipped = !state.cardFlipped;
+          renderStudyCard();
+        } else if (e.code === "ArrowRight" && state.cardIdx < STUDY_CARDS.length - 1) {
+          state.cardIdx += 1;
+          state.cardFlipped = false;
+          renderStudyCard();
+        } else if (e.code === "ArrowLeft" && state.cardIdx > 0) {
+          state.cardIdx -= 1;
+          state.cardFlipped = false;
+          renderStudyCard();
+        }
+      });
+
+      // Boot static metadata & benchmarks
+      renderStudyCard();
+      Promise.all([
+        fetch("/data/index.json").then((r) => r.json()).catch(() => null),
+        fetch("/data/benchmark_results.json").then((r) => r.json()).catch(() => null),
+        fetch("/data/retrieval_ablation.json").then((r) => r.json()).catch(() => null),
+      ]).then(([idx, bench, abl]) => {
+        if (idx) {
+          document.getElementById("chunkCountLabel").textContent = `${idx.chunk_count} INDEXED EXCERPTS`;
+        }
+        state.benchmarkData = bench;
+        state.ablationData = abl;
+        renderEvalLedger();
+      });
+    })();
+  </script>
+
+  <div id="vera-reticle" aria-hidden="true">
+    <span class="rc rc-tl"></span>
+    <span class="rc rc-tr"></span>
+    <span class="rc rc-bl"></span>
+    <span class="rc rc-br"></span>
+    <span class="rc-dot"></span>
+  </div>
+  <script id="vera-reticle-controller">
+    (function () {
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reticle = document.getElementById("vera-reticle");
+      if (!finePointer || reducedMotion || !reticle) return;
+
+      document.body.classList.add("reticle-ready");
+
+      const LOCK_SELECTOR = [
+        ".answer-body p",
+        ".answer-body li",
+        ".briefing-empty",
+        ".excerpt-item",
+        ".index-card",
+        ".case-summary"
+      ].join(", ");
+      const INTERACTIVE_SELECTOR = "a, button, .cite-ref";
+      const NATIVE_SELECTOR = "input, textarea, select";
+
+      let mouseX = -100, mouseY = -100;
+      let curX = -100, curY = -100;
+      let targetX = -100, targetY = -100;
+      let targetW = 14, targetH = 14;
+      let lockedEl = null;
+      let lockKind = null; // "interactive" | "text" | null
+      let visible = false;
+
+      function clearLock() {
+        lockedEl = null;
+        lockKind = null;
+        reticle.classList.remove("is-locked", "is-interactive");
+        document.body.classList.remove("reticle-locked");
+        targetW = 14;
+        targetH = 14;
+      }
+
+      function syncTargetFromPointer(el) {
+        if (!el || !(el instanceof Element)) {
+          clearLock();
+          reticle.classList.remove("is-hidden");
+          return;
+        }
+
+        if (el.closest(NATIVE_SELECTOR)) {
+          clearLock();
+          reticle.classList.add("is-hidden");
+          return;
+        }
+        reticle.classList.remove("is-hidden");
+
+        const interactive = el.closest(INTERACTIVE_SELECTOR);
+        const lockable = el.closest(LOCK_SELECTOR);
+
+        if (interactive && !interactive.matches(".case-summary")) {
+          lockedEl = interactive;
+          lockKind = "interactive";
+          reticle.classList.add("is-interactive");
+          reticle.classList.remove("is-locked");
+          document.body.classList.remove("reticle-locked");
+          return;
+        }
+
+        if (lockable) {
+          lockedEl = lockable;
+          lockKind = "text";
+          reticle.classList.add("is-locked");
+          reticle.classList.remove("is-interactive");
+          document.body.classList.add("reticle-locked");
+          return;
+        }
+
+        clearLock();
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!visible) {
+          visible = true;
+          curX = mouseX - 7;
+          curY = mouseY - 7;
+          reticle.classList.add("is-visible");
+        }
+        syncTargetFromPointer(e.target);
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => {
+        visible = false;
+        clearLock();
+        reticle.classList.remove("is-visible");
+      });
+
+      window.addEventListener("scroll", () => {
+        if (lockedEl && !document.body.contains(lockedEl)) clearLock();
+      }, { passive: true });
+
+      function tick() {
+        if (lockedEl && document.body.contains(lockedEl)) {
+          const rect = lockedEl.getBoundingClientRect();
+          const padX = lockKind === "interactive" ? 5 : (lockedEl.matches(".excerpt-item, .index-card") ? 6 : 8);
+          const padY = lockKind === "interactive" ? 3 : (lockedEl.matches(".excerpt-item, .index-card") ? 4 : 5);
+          targetW = Math.max(18, rect.width + padX * 2);
+          targetH = Math.max(18, rect.height + padY * 2);
+          targetX = rect.left - padX;
+          targetY = rect.top - padY;
+        } else {
+          targetW = 14;
+          targetH = 14;
+          targetX = mouseX - 7;
+          targetY = mouseY - 7;
+        }
+
+        const ease = lockedEl ? 0.26 : 0.48;
+        curX += (targetX - curX) * ease;
+        curY += (targetY - curY) * ease;
+
+        reticle.style.width = targetW + "px";
+        reticle.style.height = targetH + "px";
+        reticle.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

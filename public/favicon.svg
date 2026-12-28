@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bracket { stroke: #181816; }
+    .nadir { fill: #8C2D25; }
+    @media (prefers-color-scheme: dark) {
+      .bracket { stroke: #F5F2EC; }
+      .nadir { fill: #D94E41; }
+    }
+  </style>
+  <path class="bracket" d="M6 23V6H23" stroke-width="7.5" stroke-linecap="square"/>
+  <path class="bracket" d="M41 6H58V23" stroke-width="7.5" stroke-linecap="square"/>
+  <path class="bracket" d="M58 41V58H41" stroke-width="7.5" stroke-linecap="square"/>
+  <path class="bracket" d="M23 58H6V41" stroke-width="7.5" stroke-linecap="square"/>
+  <circle class="nadir" cx="32" cy="32" r="8.5"/>
+</svg>

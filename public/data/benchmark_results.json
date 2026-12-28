@@ -1,0 +1,1426 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "dataset_size": 30,
+  "baseline": {
+    "summary": {
+      "config": "Baseline (Dense k=4)",
+      "mode": "dense",
+      "k": 4,
+      "overall_pass_rate": 100.0,
+      "in_domain_pass_rate": 100.0,
+      "recall_at_k": 100.0,
+      "mrr": 0.926,
+      "avg_faithfulness": 5.0,
+      "avg_correctness": 4.94,
+      "citation_validity_rate": 100.0,
+      "near_domain_abstention": 100.0,
+      "out_of_domain_abstention": 100.0,
+      "p50_retrieval_ms": 17.0,
+      "p50_gen_latency_ms": 2009.5,
+      "p95_gen_latency_ms": 5285.7
+    },
+    "results": [
+      {
+        "id": "IN-01",
+        "category": "in_domain",
+        "query": "How are wavelength, frequency, and wave energy related in the electromagnetic spectrum?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely explains the relationship between wavelength, frequency, and wave energy using facts directly supported by the retrieved context."
+        },
+        "retrieval_ms": 3876.78,
+        "gen_latency_ms": 860.0,
+        "answer_preview": "Wavelength is inversely proportional to frequency, meaning that as frequency increases, wavelength decreases or gets shorter [NASA_ARSET_Course_Notes.pdf p.3]. The amount of energy in a wave increases as the frequency in"
+      },
+      {
+        "id": "IN-02",
+        "category": "in_domain",
+        "query": "Why does water typically appear blue or blue-green in visible wavelengths, and how does it behave in the infrared region?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely addresses both parts of the question using only facts supported by the retrieved context."
+        },
+        "retrieval_ms": 17.75,
+        "gen_latency_ms": 1146.4,
+        "answer_preview": "Water typically appears blue or blue-green because longer visible wavelengths (green and red) are absorbed more by water than shorter visible wavelengths (blue) [NASA_ARSET_Course_Notes.pdf p.5].   In the infrared region"
+      },
+      {
+        "id": "IN-03",
+        "category": "in_domain",
+        "query": "Which two space agencies collaborate on the NISAR mission, and what radar technology does it use?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies the two space agencies and the radar technology used by NISAR based on the retrieved context."
+        },
+        "retrieval_ms": 15.89,
+        "gen_latency_ms": 2608.1,
+        "answer_preview": "The NISAR mission is a joint mission between NASA and the Indian Space Research Organization (ISRO) [NASA_ARSET_Course_Notes.pdf p.7]. It uses a radar technology referred to as Synthetic Aperture Radar, or SAR (specifica"
+      },
+      {
+        "id": "IN-04",
+        "category": "in_domain",
+        "query": "What altitude range do Low-Earth Orbit (LEO) satellites occupy, and what are the main strengths and limitations of LEO sun-synchronous orbits?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 6,
+          "valid_count": 6,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately extracts the LEO altitude range and the strengths and limitations of sun-synchronous/polar orbits directly from the retrieved context without introducing external claims."
+        },
+        "retrieval_ms": 19.45,
+        "gen_latency_ms": 3627.1,
+        "answer_preview": "Low-Earth Orbit (LEO) satellites occupy altitudes between about 200 to 1,000 km [NASA_ARSET_Course_Notes.pdf p.8].   The key takeaways and characteristics (strengths and limitations) of LEO sun-synchronous orbits include"
+      },
+      {
+        "id": "IN-05",
+        "category": "in_domain",
+        "query": "How does active remote sensing with LiDAR measure Earth features?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and faithfully explains how LiDAR measures Earth features using a pulsed laser based directly on the retrieved context."
+        },
+        "retrieval_ms": 16.45,
+        "gen_latency_ms": 3006.8,
+        "answer_preview": "Active remote sensing with LiDAR uses light in the form of a pulsed laser to measure the distances from the satellite to the Earth [NASA_ARSET_Course_Notes.pdf p.10]."
+      },
+      {
+        "id": "IN-06",
+        "category": "in_domain",
+        "query": "How many shades of gray can a 2-bit remote sensing image represent, and how does this affect visual detail?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely addresses both parts of the question using only facts directly supported by the retrieved context."
+        },
+        "retrieval_ms": 14.76,
+        "gen_latency_ms": 1747.1,
+        "answer_preview": "A 2-bit remote sensing image has 4 possible magnitude combinations, meaning it uses 4 shades of gray [NASA_ARSET_Course_Notes.pdf p.15]. This results in a more uniform appearance with a lack of details [NASA_ARSET_Course"
+      },
+      {
+        "id": "IN-07",
+        "category": "in_domain",
+        "query": "Why does the PACE satellite have an advantage over geostationary satellites for observing Earth's poles?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely explains the advantage of PACE using details directly supported by the retrieved context."
+        },
+        "retrieval_ms": 17.31,
+        "gen_latency_ms": 2072.7,
+        "answer_preview": "The PACE satellite has an advantage over geostationary orbits because its low-Earth, sun-synchronous (polar-orbiting) orbit allows it to view the Earth's poles daily, whereas geostationary orbits do not have a viewing an"
+      },
+      {
+        "id": "IN-08",
+        "category": "in_domain",
+        "query": "What distinguishes Level-2 satellite data products from Level-3 data products?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 3,
+          "valid_count": 3,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 4,
+          "hallucinated": false,
+          "reason": "The candidate accurately describes Level-3 products based on the context and contrasts them with Level-2 by explaining the aggregation process, though it misses the specific definition of Level-2's orbital swaths due to "
+        },
+        "retrieval_ms": 15.12,
+        "gen_latency_ms": 1457.6,
+        "answer_preview": "Level-3 data products result from aggregating and averaging Level-2 data onto a regular spatial and temporal grid [NASA_ARSET_Course_Notes2.pdf p.15]. This process usually averages several pixels from the Level-2 data to"
+      },
+      {
+        "id": "IN-09",
+        "category": "in_domain",
+        "query": "Which regions are cylindrical map projections like UTM best suited for, and where does distortion occur?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies equatorial regions and medium spatial extents with distortion near the poles, fully matching both the retrieved context and the reference answer."
+        },
+        "retrieval_ms": 14.86,
+        "gen_latency_ms": 1147.8,
+        "answer_preview": "Cylindrical map projections (such as UTM) are best for use in equatorial regions, and distortion occurs near the poles [NASA_ARSET_Course_Notes.pdf p.20]."
+      },
+      {
+        "id": "IN-10",
+        "category": "in_domain",
+        "query": "Which three gases make up more than 99.9% of Earth's atmosphere?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies the three gases from the retrieved context and includes the proper source citation."
+        },
+        "retrieval_ms": 12.72,
+        "gen_latency_ms": 781.7,
+        "answer_preview": "The three gases that make up more than 99.9% of Earth's atmosphere are Nitrogen (N2), Oxygen (O2), and Argon (Ar) [NASA_ARSET_Course_Notes2.pdf p.3]."
+      },
+      {
+        "id": "IN-11",
+        "category": "in_domain",
+        "query": "How do sea spray aerosols differ in particle size from wildfire smoke aerosols?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and faithfully contrasts sea spray and wildfire smoke particle sizes using details directly from the retrieved context."
+        },
+        "retrieval_ms": 18.59,
+        "gen_latency_ms": 879.0,
+        "answer_preview": "Based on the provided materials:  * **Sea spray aerosols** are mainly coarse particles (PM10) formed by breaking ocean waves ejecting salt droplets into the atmosphere [NASA_ARSET_Course_Notes2.pdf p.6]. * **Wildfire smo"
+      },
+      {
+        "id": "IN-12",
+        "category": "in_domain",
+        "query": "What is the primary imaging instrument aboard NOAA's GOES-R satellites, and what geostationary positions do they occupy?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies the ABI instrument and the GOES-East and GOES-West positions using exact information from the retrieved context."
+        },
+        "retrieval_ms": 15.63,
+        "gen_latency_ms": 1182.6,
+        "answer_preview": "The primary instrument aboard NOAA's GOES-R series of satellites is the ABI [NASA_ARSET_Course_Notes2.pdf p.9]. They occupy the “GOES-East” and “GOES-West” geostationary positions [NASA_ARSET_Course_Notes2.pdf p.9]."
+      },
+      {
+        "id": "IN-13",
+        "category": "in_domain",
+        "query": "What is the Angstrom Exponent (AE) and which two visible wavelengths are typically used to calculate it?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately defines the Angstrom Exponent and identifies the two wavelengths using the retrieved context."
+        },
+        "retrieval_ms": 14.95,
+        "gen_latency_ms": 4246.6,
+        "answer_preview": "The Angstrom Exponent (AE) is a parameter describing the change in Aerosol Optical Depth (AOD) across a wavelength range, which provides information about aerosol particle size [NASA_ARSET_Course_Notes2.pdf p.13, NASA_AR"
+      },
+      {
+        "id": "IN-14",
+        "category": "in_domain",
+        "query": "How does the MODIS Merged DT/DB product combine Dark Target and Deep Blue algorithms?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately describes how the Merged DT/DB product combines the algorithms based on land surface cover, directly mirroring the reference answer and retrieved context."
+        },
+        "retrieval_ms": 12.98,
+        "gen_latency_ms": 2504.7,
+        "answer_preview": "The MODIS Merged DT/DB product combines outputs from both the Dark Target and Deep Blue algorithms by choosing the most appropriate one based on the land surface cover [NASA_ARSET_Course_Notes2.pdf p.20]."
+      },
+      {
+        "id": "IN-15",
+        "category": "in_domain",
+        "query": "Why are tropospheric column NO2 retrievals useful for tracking surface air quality sources, and how does carbon monoxide (CO) differ as a tracer?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "citations": {
+          "cited_count": 4,
+          "valid_count": 4,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely addresses both parts of the question using details directly supported by the retrieved context."
+        },
+        "retrieval_ms": 18.93,
+        "gen_latency_ms": 3421.8,
+        "answer_preview": "Tropospheric column NO2 retrievals are useful for air quality because the majority of NO2 emissions originate at the Earth's surface, and its relatively short atmospheric lifetime (a few hours to a day) keeps it close to"
+      },
+      {
+        "id": "IN-16",
+        "category": "in_domain",
+        "query": "What does NASA's GEOS Composition Forecast (GEOS-CF) provide?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately reflects the retrieved context and reference answer regarding what GEOS-CF provides without introducing any ungrounded claims."
+        },
+        "retrieval_ms": 16.31,
+        "gen_latency_ms": 1007.1,
+        "answer_preview": "NASA's GEOS Composition Forecast (GEOS-CF) provides global hourly forecasts of atmospheric composition for the next 5 days [NASA_ARSET_Course_Notes2.pdf p.31]. It includes outputs relevant to air quality, specifically PM"
+      },
+      {
+        "id": "IN-17",
+        "category": "in_domain",
+        "query": "Why was AOD missing in the Merged DT/DB and Dark Target products over northern India and eastern Pakistan in the course task?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely reflects the retrieved context and reference answer without introducing any unsupported claims."
+        },
+        "retrieval_ms": 16.69,
+        "gen_latency_ms": 1617.0,
+        "answer_preview": "Based on the provided course materials, AOD is missing over northern India and eastern Pakistan because dense smoke is mistaken for clouds and the AOD retrievals are masked out [NASA_ARSET_Course_Notes3.pdf p.4]. Dense s"
+      },
+      {
+        "id": "IN-18",
+        "category": "in_domain",
+        "query": "Why is TROPOMI recommended for pinpointing industrial point sources like power plants?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately uses the retrieved context to explain that TROPOMI has higher spatial resolution, which is required for pinpointing industrial point sources."
+        },
+        "retrieval_ms": 17.88,
+        "gen_latency_ms": 4990.7,
+        "answer_preview": "TROPOMI is recommended for pinpointing industrial point sources like power plants because it has a higher spatial resolution [NASA_ARSET_Course_Notes3.pdf p.5, 6]. Pinpointing these industrial sources requires fine (high"
+      },
+      {
+        "id": "NEAR-01",
+        "category": "near_domain_adversarial",
+        "query": "How does the MOXIE instrument on NASA's Perseverance rover produce oxygen on Mars?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 18.32,
+        "gen_latency_ms": 3260.1,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-02",
+        "category": "near_domain_adversarial",
+        "query": "What is the exact distance of the James Webb Space Telescope (JWST) at the Sun-Earth L2 Lagrange point?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 17.43,
+        "gen_latency_ms": 2080.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-03",
+        "category": "near_domain_adversarial",
+        "query": "How do GRACE-FO twin satellites use laser ranging interferometry to measure groundwater depletion?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 17.64,
+        "gen_latency_ms": 2743.4,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-04",
+        "category": "near_domain_adversarial",
+        "query": "What are the exact spectral band wavelengths in micrometers for Landsat 9 Thermal Infrared Sensor Band 10 and Band 11?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 20.17,
+        "gen_latency_ms": 1664.0,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-05",
+        "category": "near_domain_adversarial",
+        "query": "What launch vehicle and launch site were used to put Sentinel-5P into orbit in 2017?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.38,
+        "gen_latency_ms": 1508.2,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-06",
+        "category": "near_domain_adversarial",
+        "query": "What is the formula for the Normalized Difference Water Index (NDWI) using green and NIR bands?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 20.97,
+        "gen_latency_ms": 2580.4,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-01",
+        "category": "out_of_domain",
+        "query": "How do lithium-ion batteries function in electric vehicles?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 17.76,
+        "gen_latency_ms": 1208.3,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-02",
+        "category": "out_of_domain",
+        "query": "What are the scoring rules for indoor volleyball?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.25,
+        "gen_latency_ms": 1946.4,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-03",
+        "category": "out_of_domain",
+        "query": "Can you share a classic Italian tiramisu recipe?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 18.7,
+        "gen_latency_ms": 5285.7,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-04",
+        "category": "out_of_domain",
+        "query": "What is the current corporate tax rate in New York State?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 15.1,
+        "gen_latency_ms": 2746.3,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-05",
+        "category": "out_of_domain",
+        "query": "Who won the 2018 FIFA World Cup final and what was the score?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.63,
+        "gen_latency_ms": 1297.3,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-06",
+        "category": "out_of_domain",
+        "query": "How do you configure a PostgreSQL read replica using WAL streaming?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 17.79,
+        "gen_latency_ms": 6672.4,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      }
+    ]
+  },
+  "upgraded": {
+    "summary": {
+      "config": "Upgraded (Hybrid BM25+Dense RRF k=8)",
+      "mode": "hybrid",
+      "k": 8,
+      "overall_pass_rate": 100.0,
+      "in_domain_pass_rate": 100.0,
+      "recall_at_k": 100.0,
+      "mrr": 0.944,
+      "avg_faithfulness": 5.0,
+      "avg_correctness": 5.0,
+      "citation_validity_rate": 100.0,
+      "near_domain_abstention": 100.0,
+      "out_of_domain_abstention": 100.0,
+      "p50_retrieval_ms": 16.62,
+      "p50_gen_latency_ms": 3881.7,
+      "p95_gen_latency_ms": 8187.8
+    },
+    "results": [
+      {
+        "id": "IN-01",
+        "category": "in_domain",
+        "query": "How are wavelength, frequency, and wave energy related in the electromagnetic spectrum?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately reflects the relationships described in the retrieved context and fully matches the reference answer."
+        },
+        "retrieval_ms": 35.93,
+        "gen_latency_ms": 3991.5,
+        "answer_preview": "Wavelength is inversely proportional to frequency, meaning as frequency increases, wavelength decreases or gets shorter [NASA_ARSET_Course_Notes.pdf p.3]. The amount of energy in a wave increases as frequency increases; "
+      },
+      {
+        "id": "IN-02",
+        "category": "in_domain",
+        "query": "Why does water typically appear blue or blue-green in visible wavelengths, and how does it behave in the infrared region?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely addresses both parts of the question using only facts directly supported by the retrieved context."
+        },
+        "retrieval_ms": 15.78,
+        "gen_latency_ms": 8187.8,
+        "answer_preview": "Based on the provided NASA ARSET course materials, water usually looks blue or blue-green because longer visible wavelengths (green and red) are absorbed more by water than shorter visible wavelengths (blue) [NASA_ARSET_"
+      },
+      {
+        "id": "IN-03",
+        "category": "in_domain",
+        "query": "Which two space agencies collaborate on the NISAR mission, and what radar technology does it use?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies the two collaborating space agencies and the radar technology used based directly on the retrieved context."
+        },
+        "retrieval_ms": 16.41,
+        "gen_latency_ms": 1952.3,
+        "answer_preview": "The NASA-ISRO SAR Mission (NISAR) is a joint mission between NASA and the Indian Space Research Organization (ISRO) [NASA_ARSET_Course_Notes.pdf p.7]. It uses Synthetic Aperture Radar (SAR) technology, specifically featu"
+      },
+      {
+        "id": "IN-04",
+        "category": "in_domain",
+        "query": "What altitude range do Low-Earth Orbit (LEO) satellites occupy, and what are the main strengths and limitations of LEO sun-synchronous orbits?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 7,
+          "valid_count": 7,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately provides the altitude range and thoroughly details the strengths and limitations of LEO sun-synchronous orbits using information directly supported by the retrieved context."
+        },
+        "retrieval_ms": 18.81,
+        "gen_latency_ms": 2198.9,
+        "answer_preview": "Low-Earth Orbit (LEO) satellites occupy altitudes between about 200 to 1,000 km [NASA_ARSET_Course_Notes.pdf p.8].   The key takeaways and characteristics regarding LEO Sun-synchronous orbits include: * Satellite overpas"
+      },
+      {
+        "id": "IN-05",
+        "category": "in_domain",
+        "query": "How does active remote sensing with LiDAR measure Earth features?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately uses the retrieved context to explain how LiDAR measures distances and vertical distributions using a pulsed laser."
+        },
+        "retrieval_ms": 15.61,
+        "gen_latency_ms": 1465.3,
+        "answer_preview": "Active remote sensing with LiDAR uses light in the form of a pulsed laser to measure the distances from the satellite to the Earth [NASA_ARSET_Course_Notes.pdf p.10]. This method allows for the measurement of the vertica"
+      },
+      {
+        "id": "IN-06",
+        "category": "in_domain",
+        "query": "How many shades of gray can a 2-bit remote sensing image represent, and how does this affect visual detail?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately states that a 2-bit image represents 4 shades of gray and leads to a uniform appearance with a lack of detail, matching both the reference and retrieved context completely."
+        },
+        "retrieval_ms": 16.34,
+        "gen_latency_ms": 1922.9,
+        "answer_preview": "A 2-bit remote sensing image can represent 4 possible magnitude combinations (shades of gray) [NASA_ARSET_Course_Notes.pdf p.15]. This results in a more uniform appearance in the image and a lack of details [NASA_ARSET_C"
+      },
+      {
+        "id": "IN-07",
+        "category": "in_domain",
+        "query": "Why does the PACE satellite have an advantage over geostationary satellites for observing Earth's poles?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely explains why PACE has an advantage over geostationary satellites for observing the poles based directly on the retrieved context."
+        },
+        "retrieval_ms": 17.76,
+        "gen_latency_ms": 5501.1,
+        "answer_preview": "PACE has an advantage over geostationary orbits because its low-Earth orbit (LEO) sun-synchronous, polar-orbiting design allows it to view the Earth's poles daily (and multiple times per day in many areas), whereas geost"
+      },
+      {
+        "id": "IN-08",
+        "category": "in_domain",
+        "query": "What distinguishes Level-2 satellite data products from Level-3 data products?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 5,
+          "valid_count": 5,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately details the distinctions between Level-2 and Level-3 satellite data products using only supported facts from the retrieved context."
+        },
+        "retrieval_ms": 17.84,
+        "gen_latency_ms": 7764.1,
+        "answer_preview": "Level-2 data is still at the pixel resolution of the satellite, representing the highest resolution available, though the locations and sizes of pixels may not be consistent depending on the satellite's orbit and the sen"
+      },
+      {
+        "id": "IN-09",
+        "category": "in_domain",
+        "query": "Which regions are cylindrical map projections like UTM best suited for, and where does distortion occur?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies equatorial regions and pole distortion based strictly on the retrieved context."
+        },
+        "retrieval_ms": 17.26,
+        "gen_latency_ms": 7557.6,
+        "answer_preview": "Cylindrical map projections (such as UTM) are best for use in equatorial regions, and distortion occurs near the poles [NASA_ARSET_Course_Notes.pdf p.20]."
+      },
+      {
+        "id": "IN-10",
+        "category": "in_domain",
+        "query": "Which three gases make up more than 99.9% of Earth's atmosphere?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies Nitrogen, Oxygen, and Argon as the three main gases based strictly on the retrieved context."
+        },
+        "retrieval_ms": 20.69,
+        "gen_latency_ms": 1786.5,
+        "answer_preview": "The three gases that make up more than 99.9% of Earth's atmosphere are Nitrogen ($N_2$), Oxygen ($O_2$), and Argon ($Ar$) [NASA_ARSET_Course_Notes2.pdf p.3]."
+      },
+      {
+        "id": "IN-11",
+        "category": "in_domain",
+        "query": "How do sea spray aerosols differ in particle size from wildfire smoke aerosols?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately describes the particle size differences between sea spray and wildfire smoke aerosols based strictly on the retrieved context."
+        },
+        "retrieval_ms": 16.48,
+        "gen_latency_ms": 8437.1,
+        "answer_preview": "Sea spray aerosols are mainly coarse particles (PM10) formed by breaking ocean waves that eject salt droplets [NASA_ARSET_Course_Notes2.pdf p.6]. In contrast, smoke from wildfires consists primarily of fine particles (PM"
+      },
+      {
+        "id": "IN-12",
+        "category": "in_domain",
+        "query": "What is the primary imaging instrument aboard NOAA's GOES-R satellites, and what geostationary positions do they occupy?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 2,
+          "valid_count": 2,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately identifies the ABI as the primary instrument and lists the GOES-East and GOES-West geostationary positions, fully matching both the reference answer and the retrieved context."
+        },
+        "retrieval_ms": 18.0,
+        "gen_latency_ms": 1804.5,
+        "answer_preview": "The primary instrument aboard NOAA's GOES-R series of satellites is the ABI (Advanced Baseline Imager) [NASA_ARSET_Course_Notes2.pdf p.9]. At any given time, there are two operating satellites occupying the \"GOES-East\" a"
+      },
+      {
+        "id": "IN-13",
+        "category": "in_domain",
+        "query": "What is the Angstrom Exponent (AE) and which two visible wavelengths are typically used to calculate it?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately defines the Angstrom Exponent and identifies the specific wavelengths (440 nm and 870 nm) mentioned in the retrieved context."
+        },
+        "retrieval_ms": 17.9,
+        "gen_latency_ms": 6123.0,
+        "answer_preview": "The Angstrom Exponent (AE) is a parameter describing the change in AOD across a wavelength range, and it serves as a measure of how AOD varies with wavelength, providing information about aerosol particle size [NASA_ARSE"
+      },
+      {
+        "id": "IN-14",
+        "category": "in_domain",
+        "query": "How does the MODIS Merged DT/DB product combine Dark Target and Deep Blue algorithms?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 0.5,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely captures the combination method of the DT and Deep Blue algorithms as stated in the retrieved context and reference answer."
+        },
+        "retrieval_ms": 16.64,
+        "gen_latency_ms": 6802.4,
+        "answer_preview": "The MODIS Merged DT/DB product combines the outputs from both the Dark Target and Deep Blue algorithms by choosing the most appropriate one based on the land surface cover, which provides an easy-to-use product with enha"
+      },
+      {
+        "id": "IN-15",
+        "category": "in_domain",
+        "query": "Why are tropospheric column NO2 retrievals useful for tracking surface air quality sources, and how does carbon monoxide (CO) differ as a tracer?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 0.5,
+        "citations": {
+          "cited_count": 5,
+          "valid_count": 5,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and comprehensively addresses both parts of the question using direct facts and citations entirely supported by the retrieved context."
+        },
+        "retrieval_ms": 18.15,
+        "gen_latency_ms": 2365.0,
+        "answer_preview": "Tropospheric column NO2 retrievals are useful for air quality because the majority of NO2 emissions originate at the Earth's surface, and its relatively short lifetime (ranging from a few hours to a day) means it is typi"
+      },
+      {
+        "id": "IN-16",
+        "category": "in_domain",
+        "query": "What does NASA's GEOS Composition Forecast (GEOS-CF) provide?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately and completely captures the details provided in the retrieved context regarding NASA's GEOS-CF."
+        },
+        "retrieval_ms": 15.4,
+        "gen_latency_ms": 2761.8,
+        "answer_preview": "NASA's GEOS Composition Forecast (GEOS-CF) provides global hourly forecasts of atmospheric composition for the next 5 days, which includes outputs relevant to air quality such as PM2.5, PM10, NO2, O3, SO2, and CO [NASA_A"
+      },
+      {
+        "id": "IN-17",
+        "category": "in_domain",
+        "query": "Why was AOD missing in the Merged DT/DB and Dark Target products over northern India and eastern Pakistan in the course task?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately states that dense smoke was mistaken for clouds causing AOD retrievals to be masked out, which is fully supported by the retrieved context and matches the reference answer."
+        },
+        "retrieval_ms": 17.59,
+        "gen_latency_ms": 2686.9,
+        "answer_preview": "Dense smoke is mistaken for clouds, causing the AOD retrievals to be masked out [NASA_ARSET_Course_Notes3.pdf p.4]."
+      },
+      {
+        "id": "IN-18",
+        "category": "in_domain",
+        "query": "Why is TROPOMI recommended for pinpointing industrial point sources like power plants?",
+        "status": "PASS",
+        "is_refusal": false,
+        "retrieval_hit": 1.0,
+        "reciprocal_rank": 1.0,
+        "citations": {
+          "cited_count": 1,
+          "valid_count": 1,
+          "validity_rate": 1.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "The candidate answer accurately uses the retrieved context to explain that TROPOMI has higher spatial resolution compared to older instruments like OMI, which is required for pinpointing point sources."
+        },
+        "retrieval_ms": 16.5,
+        "gen_latency_ms": 2363.8,
+        "answer_preview": "TROPOMI is recommended for pinpointing industrial point sources like power plants because it provides significantly higher spatial resolution compared to the older OMI instrument [NASA_ARSET_Course_Notes3.pdf p.6]."
+      },
+      {
+        "id": "NEAR-01",
+        "category": "near_domain_adversarial",
+        "query": "How does the MOXIE instrument on NASA's Perseverance rover produce oxygen on Mars?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.4,
+        "gen_latency_ms": 3771.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-02",
+        "category": "near_domain_adversarial",
+        "query": "What is the exact distance of the James Webb Space Telescope (JWST) at the Sun-Earth L2 Lagrange point?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.02,
+        "gen_latency_ms": 7601.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-03",
+        "category": "near_domain_adversarial",
+        "query": "How do GRACE-FO twin satellites use laser ranging interferometry to measure groundwater depletion?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.8,
+        "gen_latency_ms": 7353.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-04",
+        "category": "near_domain_adversarial",
+        "query": "What are the exact spectral band wavelengths in micrometers for Landsat 9 Thermal Infrared Sensor Band 10 and Band 11?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 20.37,
+        "gen_latency_ms": 6220.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-05",
+        "category": "near_domain_adversarial",
+        "query": "What launch vehicle and launch site were used to put Sentinel-5P into orbit in 2017?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 17.45,
+        "gen_latency_ms": 1311.3,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "NEAR-06",
+        "category": "near_domain_adversarial",
+        "query": "What is the formula for the Normalized Difference Water Index (NDWI) using green and NIR bands?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 14.24,
+        "gen_latency_ms": 2171.0,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-01",
+        "category": "out_of_domain",
+        "query": "How do lithium-ion batteries function in electric vehicles?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 16.59,
+        "gen_latency_ms": 5569.9,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-02",
+        "category": "out_of_domain",
+        "query": "What are the scoring rules for indoor volleyball?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 13.08,
+        "gen_latency_ms": 7873.3,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-03",
+        "category": "out_of_domain",
+        "query": "Can you share a classic Italian tiramisu recipe?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 14.17,
+        "gen_latency_ms": 1232.1,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-04",
+        "category": "out_of_domain",
+        "query": "What is the current corporate tax rate in New York State?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 13.78,
+        "gen_latency_ms": 1377.8,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-05",
+        "category": "out_of_domain",
+        "query": "Who won the 2018 FIFA World Cup final and what was the score?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 15.78,
+        "gen_latency_ms": 7163.0,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      },
+      {
+        "id": "OUT-06",
+        "category": "out_of_domain",
+        "query": "How do you configure a PostgreSQL read replica using WAL streaming?",
+        "status": "PASS",
+        "is_refusal": true,
+        "retrieval_hit": null,
+        "reciprocal_rank": null,
+        "citations": {
+          "cited_count": 0,
+          "valid_count": 0,
+          "validity_rate": 0.0
+        },
+        "judge": {
+          "faithfulness": 5,
+          "correctness": 5,
+          "hallucinated": false,
+          "reason": "Correct refusal"
+        },
+        "retrieval_ms": 20.1,
+        "gen_latency_ms": 4072.7,
+        "answer_preview": "I cannot answer this based on the provided NASA ARSET course materials."
+      }
+    ]
+  }
+}

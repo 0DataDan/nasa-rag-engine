@@ -1,0 +1,8 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/ask.js": {
+      "includeFiles": "public/data/index.json"
+    }
+  }
+}
