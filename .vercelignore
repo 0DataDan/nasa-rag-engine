@@ -1,0 +1,11 @@
+*.py
+requirements.txt
+data/
+eval/
+tests/
+chroma_db/
+demo.gif
+dev_server.mjs
+.env
+.devcontainer/
+README.md
