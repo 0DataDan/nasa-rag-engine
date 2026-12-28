@@ -173,7 +173,9 @@ async function generateGroundedAnswer(query, contextText, apiKey) {
         REFUSAL_STRING;
       return { text, model };
     }
-    lastErr = `Model ${model} returned HTTP ${res.status}`;
+    const errBody = await res.json().catch(() => ({}));
+    const errMsg = errBody?.error?.message || "";
+    lastErr = `Model ${model} HTTP ${res.status}${errMsg ? ": " + errMsg : ""}`;
   }
   throw new Error(lastErr);
 }
@@ -184,7 +186,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim().replace(/^["']|["']$/g, "");
   if (!apiKey) {
     res.status(500).json({ error: "Missing GEMINI_API_KEY environment variable on server." });
     return;
